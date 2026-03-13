@@ -1,5 +1,13 @@
 # Interactive E-Commerce Product Gallery
 
+## Demo
+
+Click the thumbnail to watch the demo video on YouTube:
+
+<a href="https://youtube.com/shorts/ck6ljoi2-lk" target="_blank">
+  <img src="./docs/image.png" alt="Vaya Demo Video" width="400" style="max-width: 100%; max-height: 500px; height: auto; object-fit: contain; border-radius: 8px; cursor: pointer;" />
+</a>
+
 A highly polished, performant React Native product gallery with smooth animations, hero transitions, and delightful user interactions.
 
 ## Tech Stack
