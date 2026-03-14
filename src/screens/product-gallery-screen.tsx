@@ -1,5 +1,12 @@
 import { useState, useCallback, useMemo } from 'react';
-import { StyleSheet, View, FlatList, Text, Pressable, ScrollView } from 'react-native';
+import {
+  StyleSheet,
+  View,
+  FlatList,
+  Text,
+  Pressable,
+  ScrollView,
+} from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ProductCard } from '~/components/product-card';
@@ -9,9 +16,50 @@ import { RootStackParamList, Product } from '~/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Gallery'>;
 
-const CATEGORIES = ['All', 'Footwear', 'Bags', 'Accessories', 'Clothing', 'Electronics'];
+const CATEGORIES = [
+  'All',
+  'Footwear',
+  'Bags',
+  'Accessories',
+  'Clothing',
+  'Electronics',
+];
 
 const keyExtractor = (item: Product) => item.id;
+
+interface CategoryFilterProps {
+  selected: string;
+  onSelect: (cat: string) => void;
+}
+
+function CategoryFilter({ selected, onSelect }: CategoryFilterProps) {
+  return (
+    <View style={styles.listHeader}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.categoriesContent}
+      >
+        {CATEGORIES.map((cat) => (
+          <Pressable
+            key={cat}
+            onPress={() => onSelect(cat)}
+            style={[styles.chip, selected === cat && styles.chipActive]}
+          >
+            <Text
+              style={[
+                styles.chipText,
+                selected === cat && styles.chipTextActive,
+              ]}
+            >
+              {cat}
+            </Text>
+          </Pressable>
+        ))}
+      </ScrollView>
+    </View>
+  );
+}
 
 export function ProductGalleryScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
@@ -51,27 +99,12 @@ export function ProductGalleryScreen({ navigation }: Props) {
     [handleProductPress],
   );
 
-  const ListHeader = useMemo(
+  const renderListHeader = useCallback(
     () => (
-      <View style={styles.listHeader}>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.categoriesContent}
-        >
-          {CATEGORIES.map((cat) => (
-            <Pressable
-              key={cat}
-              onPress={() => setSelectedCategory(cat)}
-              style={[styles.chip, selectedCategory === cat && styles.chipActive]}
-            >
-              <Text style={[styles.chipText, selectedCategory === cat && styles.chipTextActive]}>
-                {cat}
-              </Text>
-            </Pressable>
-          ))}
-        </ScrollView>
-      </View>
+      <CategoryFilter
+        selected={selectedCategory}
+        onSelect={setSelectedCategory}
+      />
     ),
     [selectedCategory],
   );
@@ -87,7 +120,7 @@ export function ProductGalleryScreen({ navigation }: Props) {
         columnWrapperStyle={styles.columnWrapper}
         showsVerticalScrollIndicator={false}
         contentInsetAdjustmentBehavior='automatic'
-        ListHeaderComponent={ListHeader}
+        ListHeaderComponent={renderListHeader}
       />
     </View>
   );
